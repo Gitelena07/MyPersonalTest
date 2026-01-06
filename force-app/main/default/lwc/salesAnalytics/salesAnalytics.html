@@ -1,0 +1,107 @@
+<template>
+    <lightning-card title="Sales Analytics" icon-name="standard:report">
+        
+        <!-- loading -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative" style="height: 50px;">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- error message -->
+        <template if:true={error}>
+            <div class="slds-notify slds-notify_alert slds-theme_error slds-m-around_medium" role="alert">
+                Error loading data. Check console for details.
+            </div>
+        </template>
+
+        <!-- Filters (hidden inside the account card) -->
+        <template if:true={showFilters}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium slds-grid slds-gutters">
+                <div class="slds-col">
+                    <lightning-input type="search" label="Search Account" onchange={handleSearchChange}></lightning-input>
+                </div>
+                <div class="slds-col">
+                    <lightning-input type="number" label="Min Amount ($)" onchange={handleAmountChange}></lightning-input>
+                </div>
+            </div>
+        </template>
+
+        <!-- Data (accordion) -->
+        <div class="slds-p-horizontal_medium">
+            <template if:true={accounts}>
+                <lightning-accordion allow-multiple-sections-open>
+                    <template for:each={accounts} for:item="acc">
+                        <lightning-accordion-section key={acc.accountId} name={acc.accountId} label={acc.accordionLabel}>
+                            
+                            <template if:true={acc.opportunities}>
+                                <lightning-datatable
+                                    key-field="id"
+                                    data={acc.opportunities}
+                                    columns={columns}
+                                    onrowaction={handleRowAction}
+                                    hide-checkbox-column>
+                                </lightning-datatable>
+                            </template>
+                            <template if:false={acc.opportunities}>
+                                <p>No Closed Won deals found.</p>
+                            </template>
+
+                        </lightning-accordion-section>
+                    </template>
+                </lightning-accordion>
+            </template>
+            
+            <!-- empty state -->
+            <template if:true={isNoData}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                    <span class="slds-m-left_small">No accounts found matching criteria.</span>
+                </div>
+            </template>
+        </div>
+
+        <!-- Pagination -->
+        <template if:true={showPagination}>
+            <div class="slds-p-around_medium slds-align_absolute-center">
+                <lightning-button label="Previous" onclick={handlePrev} disabled={isFirstPage}></lightning-button>
+                <span class="slds-m-horizontal_medium">Page {pageNumber}</span>
+                <lightning-button label="Next" onclick={handleNext}></lightning-button>
+            </div>
+        </template>
+
+    </lightning-card>
+
+    <!-- Modal window -->
+    <template if:true={isModalOpen}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 class="slds-text-heading_medium slds-hyphenate">Products</h2>
+                </header>
+                
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={isLoading}>
+                        <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+                    </template>
+                    
+                    <lightning-datatable
+                        key-field="Id"
+                        data={products}
+                        columns={productColumns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </div>
+                
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={closeModal} variant="neutral"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

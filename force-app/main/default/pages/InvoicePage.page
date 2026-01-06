@@ -1,0 +1,124 @@
+<apex:page standardController="Opportunity" extensions="InvoicePDFController" renderAs="pdf" applyBodyTag="false" showHeader="false" sidebar="false" standardStylesheets="false">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <apex:stylesheet value="{!$Resource.InvoiceStyles}"/>
+        </head>
+
+    <body>
+        
+        <div class="header">
+            <div class="header-bar"></div>
+            <table class="layout-table">
+                <tr>
+                    <td width="60%">
+                        <table style="width:100%; border:none; margin:0; padding:0;">
+                            <tr>
+                                <td style="width: 90px; padding:0; vertical-align:top;">
+                                    <apex:image url="{!$Resource.CompanyLogo}" styleClass="logo-img" alt="Company Logo"/>
+                                </td>
+                                <td style="vertical-align: top; padding-left: 10px; padding-top:0;">
+                                    <div style="font-size: 14px; line-height: 1.4;">
+                                        <b><apex:outputText value="{!orgInfo.Name}" escape="true"/></b><br/>
+                                        <apex:outputText value="{!orgInfo.Street}" escape="true"/><br/>
+                                        <apex:outputText value="{!orgInfo.City}, {!orgInfo.Country}" escape="true"/><br/>
+                                        <span style="color:gray; font-size:11px;">Manager: <apex:outputText value="{!opp.Owner.Name}" escape="true"/></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                    <td width="40%" style="vertical-align: top;">
+                        <div class="invoice-info-container">
+                       
+                            <h1 style="color:#666; font-size: 20px; margin: 0 0 20px 0;">INVOICE</h1>
+                            
+                            <div class="info-underline">
+                           
+                                <span class="bold-label" style="color: #002664;">DATE</span>&nbsp;
+                                <apex:outputText value="{0,date,dd.MM.yyyy}">
+                                    <apex:param value="{!opp.CloseDate}"/>
+                                </apex:outputText>
+                            </div>
+                            
+                            <div class="info-underline">
+                                
+                                <span class="bold-label" style="color: #002664;">INVOICE NO.</span>&nbsp;
+                                <b><apex:outputText value="{!opp.Invoice_Number__c}" escape="true"/></b>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="footer">
+            &lt;<apex:outputText value="{!orgInfo.Name}" escape="true"/>&gt;
+        </div>
+
+        <div class="main-wrapper">
+            
+          
+            <h3 style="color:navy; margin-bottom: 5px;">BILL TO</h3>
+            <div style="border-top: 2px solid #f2f4f5; padding-top:10px; line-height: 1.5;">
+                <apex:outputPanel rendered="{!primaryContact != null}">
+                    <b><apex:outputText value="{!primaryContact.Contact.Name}" escape="true"/></b><br/>
+                    <apex:outputText value="{!primaryContact.Contact.Account.Name}" escape="true" rendered="{!NOT(ISBLANK(primaryContact.Contact.Account.Name))}"/><br/>
+                    <apex:outputText value="{!primaryContact.Contact.Phone}" escape="true" rendered="{!NOT(ISBLANK(primaryContact.Contact.Phone))}"/><br/>
+                    <apex:outputText value="{!primaryContact.Contact.Email}" escape="true" rendered="{!NOT(ISBLANK(primaryContact.Contact.Email))}"/>
+                </apex:outputPanel>
+                
+                <apex:outputPanel rendered="{!primaryContact == null}">
+                    <i>Primary Contact not specified.</i><br/>
+                    <b><apex:outputText value="{!opp.Account.Name}" escape="true"/></b>
+                </apex:outputPanel>
+            </div>
+            
+            <br/><br/>
+            
+            <apex:dataTable value="{!lines}" var="line" styleClass="product-table" rowClasses="odd,even" headerClass="table-header">
+                
+                <apex:column headerValue="PRODUCT NAME" styleClass="col-name" headerClass="col-name">
+                    <apex:outputText value="{!line.Product2.Name}" escape="true"/>
+                </apex:column>
+                
+                <apex:column headerValue="QTY" styleClass="col-qty text-center" headerClass="col-qty">
+                    <apex:outputText value="{0, number, 0.00}">
+                        <apex:param value="{!IF(line.Quantity != null, line.Quantity, 0)}" />
+                    </apex:outputText>
+                </apex:column>
+                
+                <apex:column headerValue="UNIT PRICE" styleClass="col-price text-right" headerClass="col-price">
+                    <apex:outputText value="{0, number, 0.00}">
+                        <apex:param value="{!IF(line.UnitPrice != null, line.UnitPrice, 0)}" />
+                    </apex:outputText>
+                </apex:column>
+                
+                <apex:column headerValue="TOTAL" styleClass="col-total text-right" headerClass="col-total">
+                    <apex:outputText value="{0, number, 0.00}">
+                        <apex:param value="{!IF(line.TotalPrice != null, line.TotalPrice, 0)}" />
+                    </apex:outputText>
+                </apex:column>
+            </apex:dataTable>
+            
+            <table class="summary-table">
+                <colgroup>
+                    <col class="col-name"/>
+                    <col class="col-qty"/>
+                    <col class="col-price"/>
+                    <col class="col-total"/>
+                </colgroup>
+                <tr>
+                    <td class="empty-cell"></td> 
+                    <td class="empty-cell"></td>
+                    <td class="text-right label-box">Balance Due</td>
+                    <td class="text-right total-box">
+                        <apex:outputField value="{!opp.Amount}"/>
+                    </td>
+                </tr>
+            </table>
+            
+        </div> 
+
+    </body>
+</apex:page>

@@ -1,0 +1,68 @@
+<template>
+    <lightning-quick-action-panel header="Send Invoice">
+        
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+        </template>
+
+        <div class="slds-var-p-around_medium">
+            
+            <!-- recepient's name (Read-Only, disabled) -->
+            <lightning-input 
+                type="text" 
+                label="Recipient Name" 
+                value={contactName} 
+                disabled> 
+            </lightning-input>
+
+            <!-- Email (Read-Only ) -->
+            <lightning-input 
+                type="email" 
+                label="Recipient Email" 
+                value={emailTo} 
+                disabled>
+            </lightning-input>
+            
+            <!-- Topic (Read-Only) -->
+            <lightning-input 
+                type="text" 
+                label="Subject" 
+                value={subject} 
+                disabled>
+            </lightning-input>
+            
+            <!-- Editable text -->
+            <lightning-textarea 
+                label="Message" 
+                value={body} 
+                onchange={handleBodyChange}
+                style="height: 150px;">
+            </lightning-textarea>
+            
+            <!-- preview button -->
+            <div class="slds-var-m-top_small">
+                <lightning-button 
+                    label="Preview Invoice PDF" 
+                    icon-name="utility:preview" 
+                    variant="base"
+                    onclick={openPreview}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <div slot="footer">
+            <lightning-button 
+                variant="neutral" 
+                label="Cancel" 
+                onclick={closeAction}>
+            </lightning-button>
+            
+            <lightning-button 
+                variant="brand" 
+                label="Send" 
+                onclick={handleSend}
+                class="slds-var-m-left_x-small">
+            </lightning-button>
+        </div>
+    </lightning-quick-action-panel>
+</template>

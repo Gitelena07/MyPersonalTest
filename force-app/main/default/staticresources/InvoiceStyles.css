@@ -1,0 +1,189 @@
+            @page {
+                size: A4;
+                margin: 0.5cm;
+                margin-top: 300px; 
+                margin-bottom: 3cm; 
+                
+                @top-center {
+                    content: element(header);
+                    width: 100%;
+                }
+                @bottom-center {
+                    content: element(footer);
+                    width: 100%;
+                }
+            }
+            
+            body {
+                font-family: Arial Unicode MS, sans-serif;
+                margin: 0;
+                padding: 0;
+            }
+
+            
+            .bold-label, h3 {
+                font-family: sans-serif !important; 
+                font-weight: bold !important;
+            }
+
+            .main-wrapper {
+                font-size: 12px;
+                box-sizing: border-box; 
+                padding: 0 25px; 
+            }
+
+            /* --- Heading --- */
+            div.header {
+                display: block;
+                position: running(header);
+                width: 100%;
+            }
+
+            div.footer {
+                display: block;
+                padding: 5px;
+                position: running(footer);
+                background-color: #ff5722;
+                color: white;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            .header-bar {
+                background-color: #ff5722;
+                height: 20px;
+                width: 100%;
+                display: block;
+            }
+
+            .logo-img {
+                margin-left: 10px;
+                width: 80px;      
+                height: 80px;      
+            }
+
+            .layout-table {
+                width: 100%;
+                background-color: #f2f4f5;
+                border-collapse: collapse;
+                margin: 0; 
+            }
+            
+            .layout-table td {
+                padding: 25px 10px; 
+                vertical-align: top;
+            }
+
+            .invoice-info-container {
+                display: inline-block;
+                width: 180px;
+                text-align: center;
+               
+                margin-top: 0.5cm; 
+                margin-right: 0.5cm;
+            }
+
+            .info-underline {
+                display: block;
+                border-bottom: 1px solid #ccc;
+                width: 100%;
+                padding-bottom: 5px;
+                margin-bottom: 8px; 
+                text-align: center;
+            }
+            
+            /* --- table of goods --- */
+            .col-name { width: 45%; }
+            .col-qty  { width: 10%; }
+            .col-price{ width: 22.5%; }
+            .col-total{ width: 22.5%; }
+            
+            .product-table {
+                width: 100%;
+                border-collapse: collapse; 
+                border-spacing: 0;
+                
+                border: none;
+                border-bottom: 1px solid #ccc; 
+                
+                margin-top: 10px; 
+                margin-bottom: 0;
+                
+                -fs-table-paginate: paginate;
+            }
+            
+            .product-table thead { display: table-header-group; }
+            
+            .product-table th {
+                background-color: #ff5722;
+                color: white;
+                padding: 8px;
+                text-align: center;
+                font-family: sans-serif;
+                font-weight: bold;
+                border: none;
+                border-bottom: 1px solid #ccc; 
+                vertical-align: bottom;
+            }
+            
+            .product-table td {
+                padding: 8px;
+                color: #333;
+                border-right: 1px solid #ccc;
+                border-left: none;
+                border-top: none;
+                border-bottom: none;
+            }
+            
+            .product-table td:first-child {
+                border-left: 1px solid #ccc;
+            }
+
+            .odd { background-color: #ffffff; }
+            .even { background-color: #f2f4f5; }
+            
+            .text-right { text-align: right; }
+            .text-center { text-align: center; }
+            
+            /* --- table of result --- */
+            .summary-table {
+                width: 100%;
+                border-collapse: collapse; 
+                border: none; 
+                margin-top: 0;
+                page-break-inside: avoid;
+            }
+            
+            .summary-table td {
+                padding: 10px 8px;
+                border: none; 
+            }
+            
+            .label-box {
+                color: #333;
+                font-size: 14px;
+                font-family: sans-serif;
+                font-weight: bold;
+                
+                border-top: 1px solid #ccc;
+                border-left: 1px solid #ccc;
+                border-bottom: 1px solid #ccc; 
+            }
+            
+            .total-box {
+                background-color: #F4CCCC; 
+                color: black;
+                font-size: 16px;
+                font-family: sans-serif;
+                font-weight: bold;
+                
+                border-top: 1px solid #ccc;
+                border-left: 1px solid #ccc;
+                border-right: 1px solid #ccc; 
+                border-bottom: 2px solid #000 !important; 
+            }
+            
+            .empty-cell {
+                border-top: 1px solid #ccc; 
+            }
+        
